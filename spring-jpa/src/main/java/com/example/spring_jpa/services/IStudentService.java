@@ -2,19 +2,19 @@
 package com.example.spring_jpa.services;
 
 import java.util.List;
-import java.util.Optional;
 
-import com.example.spring_jpa.entities.Student;
+import com.example.spring_jpa.dto.DtoStudent;
+import com.example.spring_jpa.dto.DtoStudentIU;
 
 public interface IStudentService {
 
-    public Student saveStudent(Student student);
+    public DtoStudent saveStudent(DtoStudentIU dtoStudentIU);
 
-    public List<Student> getAllStudents();
+    public List<DtoStudent> getAllStudents();
 
-    public Optional<Student> getStudentById(String id);
+    public DtoStudent getStudentById(String id);
 
     public void deleteStudentById(String id);
 
-    public Student updateStudent(String id, Student updateStudent);
+    public DtoStudent updateStudent(String id, DtoStudentIU updateStudent);
 }

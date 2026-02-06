@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.spring_jpa.controller.IStudentController;
+import com.example.spring_jpa.dto.DtoStudent;
+import com.example.spring_jpa.dto.DtoStudentIU;
 import com.example.spring_jpa.entities.Student;
 import com.example.spring_jpa.services.IStudentService;
 
@@ -25,20 +27,20 @@ public class StudentControllerImpl implements IStudentController {
 
     @Override
     @PostMapping("/save")
-    public Student saveStudent(@RequestBody Student student) {
-        return studentService.saveStudent(student);
+    public DtoStudent saveStudent(@RequestBody DtoStudentIU dtoStudentIU) {
+        return studentService.saveStudent(dtoStudentIU);
     }
 
     @Override
     @GetMapping("/list")
-    public List<Student> getAllStudents() {
+    public List<DtoStudent> getAllStudents() {
         return studentService.getAllStudents();
     }
 
     @Override
     @GetMapping("/list/{id}")
-    public Student getStudentById(@PathVariable String id) {
-        return studentService.getStudentById(id).orElse(null); // Optional
+    public DtoStudent getStudentById(@PathVariable String id) {
+        return studentService.getStudentById(id);
     }
 
     @Override
@@ -49,7 +51,7 @@ public class StudentControllerImpl implements IStudentController {
 
     @Override
     @PutMapping("/update/{id}")
-    public Student updateStudent(@PathVariable String id, @RequestBody Student updateStudent) {
+    public DtoStudent updateStudent(@PathVariable String id, @RequestBody DtoStudentIU updateStudent) {
         return studentService.updateStudent(id, updateStudent);
     }
 
